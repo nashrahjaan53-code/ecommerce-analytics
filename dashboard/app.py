@@ -35,19 +35,18 @@ st.markdown("""
 </style>
 """, unsafe_allow_html=True)
 
-@st.cache_resource
-def get_db():
+def get_analytics():
+    """Get fresh analytics engine without caching database connection"""
     db = ECommerceDB('data/ecommerce.db')
     db.connect()
-    return db
+    return AnalyticsEngine(db)
 
 def main():
     st.title("🛒 E-commerce Analytics Dashboard")
     st.markdown("---")
     
-    # Get data
-    db = get_db()
-    analytics = AnalyticsEngine(db)
+    # Get data (fresh connection to avoid threading issues)
+    analytics = get_analytics()
     
     # Sidebar
     st.sidebar.header("📊 Dashboard Controls")
